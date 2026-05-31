@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Student Result Management System{% endblock %}
+    </title>
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div>
+
+            <h2>🎓 SRMS</h2>
+
+            <ul>
+
+                <li>
+                    <a href="/dashboard">
+                        📊 Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/add">
+                        ➕ Add Result
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/export">
+                        📥 Export Excel
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/logout">
+                        🚪 Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- Footer -->
+
+        <div class="sidebar-footer">
+
+            <p>
+                Advanced Student Result
+            </p>
+
+            <h4>
+                Developed By Tushar Arya
+            </h4>
+
+        </div>
+
+    </div>
+
+    <!-- Main -->
+
+    <div class="main">
+
+        <!-- Topbar -->
+
+        <div class="topbar">
+
+            <!-- Left -->
+
+            <div>
+
+                <h1>
+                    {% block heading %}Dashboard{% endblock %}
+                </h1>
+
+                <p class="welcome-text">
+                    Welcome back Admin 👋
+                </p>
+
+                <!-- Dark Mode Button -->
+
+                <button id="darkModeBtn" class="dark-btn">
+
+                    🌙 Dark Mode
+
+                </button>
+
+            </div>
+
+            <!-- Right -->
+
+            <div class="topbar-right">
+
+                <!-- Search -->
+
+                <form method="get" class="search-box">
+
+                    <!-- Search -->
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Search student..."
+                    >
+
+                    <!-- Course -->
+
+                    <select name="course">
+
+                        <option value="">
+                            All Courses
+                        </option>
+
+                        <option value="MCA">
+                            MCA
+                        </option>
+
+                        <option value="BCA">
+                            BCA
+                        </option>
+
+                        <option value="B.Tech">
+                            B.Tech
+                        </option>
+
+                        <option value="B.Sc CS">
+                            B.Sc CS
+                        </option>
+
+                    </select>
+
+                    <!-- Button -->
+
+                    <button type="submit">
+
+                        🔍 Search
+
+                    </button>
+
+                </form>
+
+                <!-- Admin Profile -->
+
+                <div class="admin-box">
+
+                    <img
+                        src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                        alt="admin"
+                    >
+
+                    <div>
+
+                        <h4>Admin</h4>
+
+                        <p>Result Manager</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Page Content -->
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+    <!-- Dark Mode Script -->
+
+    <script>
+
+    const darkBtn = document.getElementById("darkModeBtn");
+
+    darkBtn.addEventListener("click", ()=>{
+
+        document.body.classList.toggle("dark-mode");
+
+    });
+
+    </script>
+
+</body>
+
+</html>

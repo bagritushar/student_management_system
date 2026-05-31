@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Student{% endblock %}
+{% block heading %}Add Student{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <div class="form-header">
+
+            <h2>➕ Add New Student</h2>
+
+            <p>
+                Fill all student details carefully
+            </p>
+
+        </div>
+
+        <form
+            method="post"
+            enctype="multipart/form-data"
+            class="student-form"
+        >
+
+            <!-- Photo -->
+
+            <div class="input-box">
+
+                <label>Student Photo</label>
+
+                <input
+                    type="file"
+                    name="photo"
+                    accept="image/*"
+                    required
+                >
+
+            </div>
+
+            <!-- Name -->
+
+            <div class="input-box">
+
+                <label>Student Name</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter student name"
+                    required
+                >
+
+            </div>
+
+            <!-- Age -->
+
+            <div class="input-box">
+
+                <label>Age</label>
+
+                <input
+                    type="number"
+                    name="age"
+                    placeholder="Enter age"
+                    required
+                >
+
+            </div>
+
+            <!-- Course -->
+
+            <div class="input-box">
+
+                <label>Course</label>
+
+                <select name="course" id="course" required>
+
+                    <option value="">
+                        Select Course
+                    </option>
+
+                    <option value="MCA">
+                        MCA
+                    </option>
+
+                    <option value="BCA">
+                        BCA
+                    </option>
+
+                    <option value="B.Tech">
+                        B.Tech
+                    </option>
+
+                    <option value="B.Sc CS">
+                        B.Sc CS
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Subject -->
+
+            <div class="input-box">
+
+                <label>Subject</label>
+
+                <select name="subject" id="subject" required>
+
+                    <option value="">
+                        Select Subject
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Marks -->
+
+            <div class="input-box">
+
+                <label>Marks</label>
+
+                <input
+                    type="number"
+                    name="marks"
+                    placeholder="Enter marks"
+                    required
+                >
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="form-buttons">
+
+                <button type="submit" class="save-btn">
+
+                    ✅ Add Student
+
+                </button>
+
+                <a href="/dashboard" class="cancel-btn">
+
+                    ❌ Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Auto Subject Logic -->
+
+<script>
+
+const course = document.getElementById("course");
+const subject = document.getElementById("subject");
+
+course.addEventListener("change", function(){
+
+    let options = "";
+
+    // MCA
+
+    if(this.value == "MCA"){
+
+        options = `
+            <option>Python</option>
+            <option>DBMS</option>
+            <option>AI</option>
+            <option>Cloud Computing</option>
+            <option>Java</option>
+        `;
+    }
+
+    // BCA
+
+    else if(this.value == "BCA"){
+
+        options = `
+            <option>C Language</option>
+            <option>Java</option>
+            <option>Web Development</option>
+            <option>DBMS</option>
+            <option>Python</option>
+        `;
+    }
+
+    // B.Tech
+
+    else if(this.value == "B.Tech"){
+
+        options = `
+            <option>Data Structures</option>
+            <option>Operating System</option>
+            <option>Computer Networks</option>
+            <option>Java</option>
+            <option>Machine Learning</option>
+        `;
+    }
+
+    // B.Sc CS
+
+    else if(this.value == "B.Sc CS"){
+
+        options = `
+            <option>C++</option>
+            <option>Python</option>
+            <option>DBMS</option>
+            <option>HTML</option>
+            <option>Computer Fundamentals</option>
+        `;
+    }
+
+    subject.innerHTML = options;
+
+});
+
+</script>
+
+{% endblock %}

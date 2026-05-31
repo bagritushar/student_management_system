@@ -1,0 +1,359 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Student Result Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- =========================
+     TOPPER CARD
+========================= -->
+
+<div class="topper-card">
+
+    <h2>🏆 Topper Student</h2>
+
+    <p>
+
+        {{ topper }}
+
+    </p>
+
+</div>
+
+<!-- =========================
+     ANALYTICS CARDS
+========================= -->
+
+<div class="cards">
+
+    <div class="card">
+
+        <h3>👨‍🎓 Total Students</h3>
+
+        <p>{{ total_students }}</p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>📊 Average Marks</h3>
+
+        <p>{{ avg_marks }}</p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>🏆 Highest Marks</h3>
+
+        <p>{{ highest_marks }}</p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>✅ Passed Students</h3>
+
+        <p>{{ pass_count }}</p>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     DASHBOARD GRID
+========================= -->
+
+<div class="dashboard-grid">
+
+    <!-- Chart -->
+
+    <div class="chart-card">
+
+        <h3>📈 Pass vs Fail Analytics</h3>
+
+        <canvas id="marksChart"></canvas>
+
+    </div>
+
+    <!-- Activity -->
+
+    <div class="activity-card">
+
+        <h3>🕒 Recent Activity</h3>
+
+        <ul>
+
+            <li>✅ Student result records updated</li>
+
+            <li>📥 Excel export available</li>
+
+            <li>📄 PDF export available</li>
+
+            <li>🏆 Rank system enabled</li>
+
+            <li>🌙 Dark mode enabled</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     CHART JS
+========================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('marksChart');
+
+new Chart(ctx, {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: ['Pass', 'Fail'],
+
+        datasets: [{
+
+            data: [
+
+                {{ pass_count }},
+                {{ fail_count }}
+
+            ],
+
+            backgroundColor: [
+
+                '#10b981',
+                '#ef4444'
+
+            ],
+
+            borderWidth: 0
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                position: 'bottom'
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+<!-- =========================
+     ACTION BUTTONS
+========================= -->
+
+<div class="action-buttons">
+
+    <a href="/add" class="btn">
+
+        ➕ Add Result
+
+    </a>
+
+    <a href="/export" class="btn">
+
+        📥 Export Excel
+
+    </a>
+
+    <a href="/dashboard" class="btn">
+
+        📋 Show All
+
+    </a>
+
+</div>
+
+<!-- =========================
+     STUDENT TABLE
+========================= -->
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>Rank</th>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th>Remark</th>
+            <th>Status</th>
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for s in students %}
+
+        <tr>
+
+            <!-- Rank -->
+
+            <td>
+
+                {% if loop.index == 1 %}
+
+                    🥇
+
+                {% elif loop.index == 2 %}
+
+                    🥈
+
+                {% elif loop.index == 3 %}
+
+                    🥉
+
+                {% else %}
+
+                    #{{ loop.index }}
+
+                {% endif %}
+
+            </td>
+
+            <!-- Photo -->
+
+            <td>
+
+                <img
+                    src="{{ url_for('static', filename='uploads/' + s.photo) }}"
+                    width="55"
+                    height="55"
+                    style="border-radius:50%; object-fit:cover;"
+                >
+
+            </td>
+
+            <!-- Student Data -->
+
+            <td>{{ s.name }}</td>
+
+            <td>{{ s.age }}</td>
+
+            <td>{{ s.course }}</td>
+
+            <td>{{ s.subject }}</td>
+
+            <td>{{ s.marks }}/100</td>
+
+            <td>{{ get_grade(s.marks) }}</td>
+
+            <!-- Remark -->
+
+            <td>
+
+                {{ get_remark(s.marks) }}
+
+            </td>
+
+            <!-- Status -->
+
+            <td>
+
+                {% if s.marks >= 40 %}
+
+                    <span class="status-pass">
+
+                        Pass
+
+                    </span>
+
+                {% else %}
+
+                    <span class="status-fail">
+
+                        Fail
+
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <!-- Action Buttons -->
+
+            <td>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+
+                    <!-- View -->
+
+                    <a href="/result/{{ s.id }}" class="view-btn">
+
+                        View
+
+                    </a>
+
+                    <!-- Edit -->
+
+                    <a href="/edit/{{ s.id }}" class="edit-btn">
+
+                        Edit
+
+                    </a>
+
+                    <!-- Delete -->
+
+                    <a href="/delete/{{ s.id }}" class="delete-btn">
+
+                        Delete
+
+                    </a>
+
+                    <!-- PDF -->
+
+                    <a href="/pdf/{{ s.id }}" class="pdf-btn">
+
+                        PDF
+
+                    </a>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

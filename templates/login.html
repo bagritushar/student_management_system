@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <!-- LEFT SIDE -->
+
+        <div class="login-left">
+
+            <h1>🎓 SRMS</h1>
+
+            <p>
+                Advanced Student Result Management System
+                with analytics, PDF reports, ranking,
+                dashboard insights and smart result tracking.
+            </p>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="login-right">
+
+            <h2>Welcome Back 👋</h2>
+
+            <p class="subtitle">
+                Login to manage student results
+            </p>
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+            <div class="error-box">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+            <!-- FORM -->
+
+            <form method="post" class="login-form">
+
+                <!-- Username -->
+
+                <div class="input-group">
+
+                    <label>Username</label>
+
+                    <div class="input-field">
+
+                        <span>👤</span>
+
+                        <input
+                            type="text"
+                            name="username"
+                            placeholder="Enter Username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <div class="input-field">
+
+                        <span>🔒</span>
+
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Enter Password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- Remember -->
+
+                <div class="login-options">
+
+                    <label class="remember">
+
+                        <input type="checkbox">
+
+                        Remember Me
+
+                    </label>
+
+                    <a href="#" class="forgot-link">
+
+                        Forgot Password?
+
+                    </a>
+
+                </div>
+
+                <!-- Button -->
+
+                <button type="submit" class="login-btn">
+
+                    🚀 Login to Dashboard
+
+                </button>
+
+            </form>
+
+            <!-- Demo Credentials -->
+
+            <div style="margin-top:25px; text-align:center;">
+
+                <p style="color:gray; font-size:14px;">
+
+                    Demo Login :
+                    <b>admin / 123</b>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
